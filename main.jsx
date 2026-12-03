@@ -7,8 +7,7 @@ function App(){
  async function generate(e){
   e.preventDefault(); setMessage(''); setClips([]);
   if(!file && !url.trim()){setMessage('YouTube link ya video file add karein.');return;}
-  if(url.trim() && !/^https?:\\/\\//i.test(url.trim())){setMessage('Valid video URL paste karein.');return;}
-  const fd=new FormData(); if(file)fd.append('video',file); if(url.trim())fd.append('url',url.trim());
+if(url.trim() && !/^https?:\/\//i.test(url.trim())){setMessage('Valid YouTube link daalein');return;}
   fd.append('duration',duration);fd.append('ratio',ratio);fd.append('caption',caption);
   setBusy(true);
   try{const r=await fetch('/api/clips',{method:'POST',body:fd});const data=await r.json();if(!r.ok)throw new Error(data.error||'Processing failed');setClips(data.clips||[]);setMessage(data.note||'Clips ready!');}
